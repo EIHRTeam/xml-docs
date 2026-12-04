@@ -1,0 +1,26 @@
+{
+  "name": "@eihrteam/skland-xml-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "docs dev",
+    "build": "pnpm build:spa",
+    "build:spa": "pnpm check:schema && docs build --target static",
+    "build:ssr": "pnpm check:schema && docs build --target node",
+    "build:worker": "pnpm check:schema && docs build --target cloudflare",
+    "preview": "docs preview",
+    "check:schema": "node scripts/check-schema.mjs",
+    "check:docs": "node scripts/check-docs.mjs && docs check",
+    "typecheck": "docs typecheck",
+    "deploy:worker": "wrangler deploy --config dist/cloudflare/wrangler.jsonc"
+  },
+  "devDependencies": {
+    "@eihrteam/documents": "1.0.1",
+    "@eihrteam/xml": "1.0.0",
+    "wrangler": "4.168.0"
+  },
+  "engines": {
+    "node": ">=26.13.0"
+  },
+  "packageManager": "pnpm@12.26.0"
+}
