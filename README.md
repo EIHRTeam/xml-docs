@@ -4,7 +4,7 @@ Documentation for the SKLAND Wiki XML format and its toolchain. The site is avai
 
 ## Develop locally
 
-Use Node.js 26.13 or later and pnpm 12.26.0. Install `xmllint` for XSD checks and builds. macOS provides it at `/usr/bin/xmllint`. On Debian or Ubuntu, install `libxml2-utils`.
+Use Node.js 26.13 or later and pnpm 12.26.0. Install `xmllint` for XSD checks. macOS provides it at `/usr/bin/xmllint`. On Debian or Ubuntu, install `libxml2-utils`.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -22,8 +22,17 @@ Run `pnpm check:schema` to verify the XSD and its examples. Run `pnpm check:docs
 | `pnpm build` or `pnpm build:spa` | `dist/static/` | `pnpm preview --target static` |
 | `pnpm build:ssr` | `dist/node/` | `pnpm preview --target node` |
 | `pnpm build:worker` | `dist/cloudflare/` | `pnpm preview --target cloudflare` |
+| `pnpm build:vercel` | `.documents/vercel/.next/` | `pnpm preview --target vercel` |
 
 The [deployment workflow](.github/workflows/deploy-worker.yml) deploys the `skland-xml-docs` Worker on pushes to `main` and manual runs from `main`. Set the `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` GitHub Actions secrets before enabling deployment in the new repository.
+
+## Deploy to Vercel
+
+Import this repository into Vercel with the repository root as the project root. [`vercel.json`](vercel.json) selects the Next.js preset and uses pnpm 12.26.0 for installation and `pnpm build:vercel`.
+
+Set the Vercel **Output Directory** to `.documents/vercel/.next` relative to the repository root. Vercel packages the Next.js output into functions and static assets, including the server-rendered documentation pages and the locale redirect.
+
+The [documentation workflow](.github/workflows/check.yml) runs the XSD checks separately with `xmllint`.
 
 ## License
 

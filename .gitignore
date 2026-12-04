@@ -13,6 +13,9 @@ next-env.d.ts
 .dev.vars
 .dev.vars.*
 
+# Vercel project settings and local build output
+.vercel/
+
 # dependencies
 node_modules/
 
